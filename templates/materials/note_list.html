@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Browse notes{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <h1>{% if subject_label %}{{ subject_label }} notes{% else %}Browse notes{% endif %}</h1>
+    {% include "materials/_search.html" %}
+    <form class="filters" method="get" action="{% url 'materials:note_list' %}">
+      {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+      <label class="sr-only" for="f-subject">Subject</label>
+      <select id="f-subject" name="subject" data-autosubmit>
+        <option value="">All subjects</option>
+        {% for key, label in subjects %}<option value="{{ key }}" {% if key == subject %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+      <label class="sr-only" for="f-semester">Semester</label>
+      <select id="f-semester" name="semester" data-autosubmit>
+        <option value="">All semesters</option>
+        {% for num, label in semesters %}<option value="{{ num }}" {% if semester == num|stringformat:"d" %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+      <noscript><button type="submit" class="btn btn-ghost btn-sm">Apply</button></noscript>
+      {% if filtered %}<a class="clear-link" href="{% url 'materials:note_list' %}">Clear filters</a>{% endif %}
+    </form>
+  </div>
+</section>
+
+<section class="container section">
+  <p class="result-count">
+    {{ page.paginator.count }} note{{ page.paginator.count|pluralize }}{% if query %} matching “{{ query }}”{% endif %}
+  </p>
+  {% if page.object_list %}
+  <ul class="doc-list">
+    {% for note in page.object_list %}{% include "materials/_note_row.html" %}{% endfor %}
+  </ul>
+  {% if page.has_other_pages %}
+  <nav class="pager" aria-label="Pages">
+    {% if page.has_previous %}<a class="btn btn-ghost btn-sm" href="?q={{ query|urlencode }}&subject={{ subject }}&semester={{ semester }}&page={{ page.previous_page_number }}">← Previous</a>{% endif %}
+    <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a class="btn btn-ghost btn-sm" href="?q={{ query|urlencode }}&subject={{ subject }}&semester={{ semester }}&page={{ page.next_page_number }}">Next →</a>{% endif %}
+  </nav>
+  {% endif %}
+  {% else %}
+  <div class="empty">
+    <p>No notes found. Try a different subject or title{% if filtered %}, or <a href="{% url 'materials:note_list' %}">clear the filters</a>{% endif %}.</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

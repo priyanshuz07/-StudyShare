@@ -1,0 +1,20 @@
+<li class="doc">
+  <span class="doc-icon" aria-hidden="true">PDF</span>
+  <div class="doc-body">
+    <a class="doc-title" href="{{ note.get_absolute_url }}">{{ note.title }}</a>
+    <div class="doc-meta">
+      <a class="tag" href="{% url 'materials:note_list' %}?subject={{ note.subject }}">{{ note.subject_label }}</a>
+      <span>Semester {{ note.semester }}</span>
+      <span>{{ note.file_size|filesizeformat }}</span>
+      {% if not hide_owner %}<span>by {{ note.uploaded_by.first_name|default:note.uploaded_by.username }}</span>{% endif %}
+      <span>{{ note.uploaded_at|date:"d M Y" }}</span>
+    </div>
+  </div>
+  <div class="doc-actions">
+    {% if owner_actions %}
+      <a class="btn btn-ghost btn-sm" href="{% url 'materials:note_edit' note.pk %}">Edit</a>
+      <a class="btn btn-danger-ghost btn-sm" href="{% url 'materials:note_delete' note.pk %}">Delete</a>
+    {% endif %}
+    <a class="btn btn-soft btn-sm" href="{% url 'materials:note_download' note.pk %}">Download</a>
+  </div>
+</li>

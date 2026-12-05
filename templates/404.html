@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Not found{% endblock %}
+{% block content %}
+<div class="container section narrow">
+  <div class="panel center">
+    <h1>Page not found</h1>
+    <p class="muted">That note may have been deleted.</p>
+    <a class="btn btn-primary" href="{% url 'materials:note_list' %}">Browse notes</a>
+  </div>
+</div>
+{% endblock %}

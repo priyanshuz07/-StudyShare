@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Delete {{ note.title }}{% endblock %}
+{% block content %}
+<div class="container section narrow">
+  <div class="panel">
+    <h1>Delete “{{ note.title }}”?</h1>
+    <p>The PDF will be removed from StudyShare and other students will no longer be able to download it. This can't be undone.</p>
+    <form method="post" class="actions">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Delete note</button>
+      <a class="btn btn-ghost" href="{{ note.get_absolute_url }}">Keep it</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

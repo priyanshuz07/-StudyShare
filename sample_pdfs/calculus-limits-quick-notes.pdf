@@ -1,0 +1,53 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 829 >>
+stream
+0.55 0.45 0.85 rg 0 792 595 50 re f
+BT /F2 20 Tf 0.12 0.10 0.25 rg 56 750 Td
+(Calculus I - Limits: Quick Notes) Tj ET
+BT /F1 9 Tf 0.45 0.42 0.55 rg 56 728 Td (StudyShare sample notes - original demonstration content) Tj ET
+BT /F1 12 Tf 0.15 0.15 0.2 rg 56 690 Td 18 TL
+(1. A limit describes the value f\(x\) approaches as x approaches a point.) Tj T*
+(2. If left and right limits differ, the two-sided limit does not exist.) Tj T*
+(3. Direct substitution works whenever f is continuous at the point.) Tj T*
+(4. For 0/0 forms, try factoring, rationalising or a known standard limit.) Tj T*
+(5. Standard limit: sin\(x\)/x -> 1 as x -> 0 \(x measured in radians\).) Tj T*
+(6. Squeeze rule: if g <= f <= h and g, h share a limit L, so does f.) Tj T*
+(Practice: find the limit of \(x^2 - 9\)/\(x - 3\) as x -> 3.  Answer: 6.) Tj T*
+ET
+endstream
+endobj
+7 0 obj
+<< /Title (Calculus I - Limits: Quick Notes) /Producer (StudyShare sample generator) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000327 00000 n 
+0000000402 00000 n 
+0000001282 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1385
+%%EOF

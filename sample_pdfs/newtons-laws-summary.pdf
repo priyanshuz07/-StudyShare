@@ -1,0 +1,53 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 707 >>
+stream
+0.55 0.45 0.85 rg 0 792 595 50 re f
+BT /F2 20 Tf 0.12 0.10 0.25 rg 56 750 Td
+(Physics - Newton's Laws: One-Page Summary) Tj ET
+BT /F1 9 Tf 0.45 0.42 0.55 rg 56 728 Td (StudyShare sample notes - original demonstration content) Tj ET
+BT /F1 12 Tf 0.15 0.15 0.2 rg 56 690 Td 18 TL
+(First law: a body keeps its state of rest or uniform motion) Tj T*
+(unless a net external force acts on it \(inertia\).) Tj T*
+(Second law: net force = mass x acceleration  \(F = m a\).) Tj T*
+(Third law: forces come in equal and opposite pairs acting on) Tj T*
+(two different bodies.) Tj T*
+(Tip: always draw a free-body diagram before writing equations.) Tj T*
+(Units: force in newtons \(N\), where 1 N = 1 kg m/s^2.) Tj T*
+ET
+endstream
+endobj
+7 0 obj
+<< /Title (Physics - Newton's Laws: One-Page Summary) /Producer (StudyShare sample generator) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000327 00000 n 
+0000000402 00000 n 
+0000001160 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1272
+%%EOF

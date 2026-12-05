@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Find study notes{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <p class="kicker">{{ total_notes }} free PDF note{{ total_notes|pluralize }} shared by students</p>
+    <h1>Find the notes you need,<br>share the ones you made.</h1>
+    {% include "materials/_search.html" with large=True %}
+    <p class="hero-hint">
+      {% if user.is_authenticated %}
+        Have good notes? <a href="{% url 'materials:note_upload' %}">Upload a PDF</a> for your classmates.
+      {% else %}
+        <a href="{% url 'materials:register' %}">Create a free student account</a> to download and upload notes.
+      {% endif %}
+    </p>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <h2>Browse by subject</h2>
+    <a href="{% url 'materials:note_list' %}" class="link-arrow">All notes →</a>
+  </div>
+  <div class="subject-grid">
+    {% for s in subjects %}
+    <a class="subject-card{% if not s.count %} is-empty{% endif %}" href="{% url 'materials:note_list' %}?subject={{ s.key }}">
+      <span class="subject-glyph" aria-hidden="true">{{ s.glyph }}</span>
+      <span class="subject-name">{{ s.label }}</span>
+      <span class="subject-count">{{ s.count }} note{{ s.count|pluralize }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <h2>Recently shared</h2>
+  </div>
+  {% if recent %}
+  <ul class="doc-list">
+    {% for note in recent %}{% include "materials/_note_row.html" %}{% endfor %}
+  </ul>
+  {% else %}
+  <div class="empty">
+    <p>No notes yet. Be the first to share some!</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

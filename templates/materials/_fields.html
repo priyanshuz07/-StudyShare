@@ -1,0 +1,25 @@
+{% if form.non_field_errors %}
+<div class="form-errors" role="alert">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>
+{% endif %}
+{% for field in form %}
+  {% if field.name == "pdf" %}
+  <div class="field{% if field.errors %} has-error{% endif %}">
+    <span class="label">{{ field.label }}</span>
+    <label class="dropzone" for="{{ field.id_for_label }}" data-dropzone>
+      {{ field }}
+      <span class="dropzone-icon" aria-hidden="true">⇪</span>
+      <span class="dropzone-text"><strong>Choose a PDF</strong> or drag it here</span>
+      <span class="dropzone-file" data-file-label></span>
+    </label>
+    <small class="help">{{ field.help_text }}</small>
+    <small class="error" data-file-error {% if not field.errors %}hidden{% endif %}>{% for e in field.errors %}{{ e }} {% endfor %}</small>
+  </div>
+  {% else %}
+  <div class="field{% if field.errors %} has-error{% endif %}">
+    <label for="{{ field.id_for_label }}">{{ field.label }}{% if not field.field.required %} <span class="optional">(optional)</span>{% endif %}</label>
+    {{ field }}
+    {% if field.help_text %}<small class="help">{{ field.help_text|safe }}</small>{% endif %}
+    {% for e in field.errors %}<small class="error">{{ e }}</small>{% endfor %}
+  </div>
+  {% endif %}
+{% endfor %}

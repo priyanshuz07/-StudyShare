@@ -1,0 +1,64 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}StudyShare{% endblock %} · StudyShare</title>
+  <meta name="description" content="StudyShare — share and find PDF study notes.">
+  <link rel="stylesheet" href="{% static 'css/studyshare.css' %}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='7' fill='%237c6cf0'/%3E%3Cpath d='M10 11h12M10 16h12M10 21h7' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="logo" href="{% url 'materials:home' %}">
+        <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        StudyShare
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Menu</span><span aria-hidden="true">☰</span>
+      </button>
+      {% with name=request.resolver_match.url_name %}
+      <nav id="site-nav" class="nav" aria-label="Main">
+        <a href="{% url 'materials:note_list' %}" {% if name == 'note_list' or name == 'note_detail' %}aria-current="page"{% endif %}>Browse notes</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'materials:my_notes' %}" {% if name == 'my_notes' %}aria-current="page"{% endif %}>My notes</a>
+          <a class="nav-cta" href="{% url 'materials:note_upload' %}" {% if name == 'note_upload' %}aria-current="page"{% endif %}>Upload</a>
+          <span class="nav-user" title="Signed in">{{ user.first_name|default:user.username }}</span>
+          <form method="post" action="{% url 'materials:logout' %}" class="nav-form">
+            {% csrf_token %}
+            <button type="submit" class="nav-link-btn">Log out</button>
+          </form>
+        {% else %}
+          <a href="{% url 'materials:login' %}" {% if name == 'login' %}aria-current="page"{% endif %}>Log in</a>
+          <a class="nav-cta" href="{% url 'materials:register' %}">Sign up</a>
+        {% endif %}
+      </nav>
+      {% endwith %}
+    </div>
+  </header>
+
+  <main id="main">
+    {% if messages %}
+    <div class="container toasts" aria-live="polite">
+      {% for message in messages %}
+      <div class="toast toast-{{ message.tags }}">
+        <span>{{ message }}</span>
+        <button type="button" class="toast-close" aria-label="Dismiss">×</button>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>StudyShare</strong> — notes by students, for students.</span>
+      <span class="muted">Files are stored locally on this computer.</span>
+    </div>
+  </footer>
+  <script src="{% static 'js/studyshare.js' %}"></script>
+</body>
+</html>

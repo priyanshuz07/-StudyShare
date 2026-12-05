@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Upload notes{% endblock %}
+{% block content %}
+<div class="container section narrow">
+  <div class="panel">
+    <h1>Share your notes</h1>
+    <p class="muted">Upload a PDF and tell other students what it covers.</p>
+    <form method="post" enctype="multipart/form-data" class="form" data-upload-form novalidate>
+      {% csrf_token %}
+      {% include "materials/_fields.html" %}
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Upload notes</button>
+        <a class="btn btn-ghost" href="{% url 'materials:my_notes' %}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

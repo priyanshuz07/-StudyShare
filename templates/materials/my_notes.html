@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}My notes{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container page-head-row">
+    <div>
+      <h1>My notes</h1>
+      <p class="muted">{{ notes|length }} PDF{{ notes|length|pluralize }} you've shared.</p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'materials:note_upload' %}">Upload notes</a>
+  </div>
+</section>
+<section class="container section">
+  {% if notes %}
+  <ul class="doc-list">
+    {% for note in notes %}{% include "materials/_note_row.html" with owner_actions=True hide_owner=True %}{% endfor %}
+  </ul>
+  {% else %}
+  <div class="empty">
+    <p>You haven't uploaded anything yet.</p>
+    <a class="btn btn-primary" href="{% url 'materials:note_upload' %}">Upload your first PDF</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

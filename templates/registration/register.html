@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+<div class="container section auth">
+  <div class="panel">
+    <h1>Create your student account</h1>
+    <p class="muted">Free, and only stored in this StudyShare installation.</p>
+    <form method="post" class="form">
+      {% csrf_token %}
+      {% include "materials/_fields.html" %}
+      <button type="submit" class="btn btn-primary btn-block">Sign up</button>
+    </form>
+    <p class="auth-switch">Already registered? <a href="{% url 'materials:login' %}">Log in</a></p>
+  </div>
+</div>
+{% endblock %}
